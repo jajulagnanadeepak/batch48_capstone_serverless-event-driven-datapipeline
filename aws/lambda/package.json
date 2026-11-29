@@ -1,0 +1,10 @@
+{
+  "name": "cloud09-transform-store-lambda",
+  "version": "1.0.0",
+  "description": "KL University CLOUD-09 AWS Lambda Handler",
+  "main": "transform_store_lambda.js",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.500.0",
+    "mysql2": "^3.9.0"
+  }
+}

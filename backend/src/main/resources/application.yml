@@ -1,0 +1,42 @@
+
+server:
+  port: ${PORT:8085}
+
+spring:
+  application:
+    name: serverless-pipeline-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:cloud09_pipeline}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  sql:
+    init:
+      mode: always
+
+aws:
+  region: ${AWS_REGION:ap-south-1}
+  accessKeyId: ${AWS_ACCESS_KEY_ID:}
+  secretAccessKey: ${AWS_SECRET_ACCESS_KEY:}
+  sqs:
+    queueUrl: ${AWS_SQS_QUEUE_URL:}
+    dlqUrl: ${AWS_SQS_DLQ_URL:}
+  s3:
+    bucketName: ${AWS_S3_BUCKET_NAME:}
+  lambda:
+    functionName: ${AWS_LAMBDA_FUNCTION_NAME:cloud09-transform-store-lambda}
+  pipelineMode: ${PIPELINE_MODE:REAL_AWS}
+
+logging:
+  level:
+    root: INFO
+    com.kluniversity.cloud09: DEBUG
+
